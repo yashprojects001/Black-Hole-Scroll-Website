@@ -1,0 +1,129 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Black Hole Scroll</title>
+
+<style>
+body {
+    margin: 0;
+    overflow-x: hidden;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Canvas stars */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -2;
+}
+
+/* Sections */
+.section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    text-align: center;
+}
+
+/* Black hole */
+.blackhole {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    background: radial-gradient(circle, black 40%, #1a1a1a 60%, transparent 80%);
+    box-shadow:
+        0 0 40px purple,
+        0 0 80px blue,
+        0 0 120px cyan;
+    z-index: -1;
+    transition: transform 0.1s linear;
+}
+
+/* Glow text */
+.glow {
+    text-shadow: 0 0 10px cyan, 0 0 20px blue;
+}
+</style>
+
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div class="blackhole" id="hole"></div>
+
+<div class="section glow">🌌 Scroll to Enter the Black Hole</div>
+<div class="section">You are getting closer...</div>
+<div class="section">Gravity is increasing...</div>
+<div class="section">Time is distorting...</div>
+<div class="section glow">🕳️ You are inside the Black Hole</div>
+
+<script>
+
+// STAR BACKGROUND (no external image)
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 200; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2
+    });
+}
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "white";
+    stars.forEach(s => {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        // move stars slowly
+        s.y += 0.3;
+        if (s.y > canvas.height) s.y = 0;
+    });
+
+    requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// BLACK HOLE ZOOM EFFECT
+let hole = document.getElementById("hole");
+
+window.addEventListener("scroll", () => {
+    let scroll = window.scrollY;
+    let scale = 1 + scroll / 400;
+
+    hole.style.transform = `translate(-50%, -50%) scale(${scale})`;
+});
+
+// Resize fix
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>
+```
